@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About — Dr. Mohammad Hussain Mohammadi</title>
+
+<!-- PRELOAD FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* RESET & BASIC */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: #0f0f0f;
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+body.loaded {
+  opacity: 1;
+}
+
+/* NAVBAR */
+nav {
+  width: 100%;
+  padding: 20px 60px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 30px;
+  z-index: 100;
+  background: rgba(15, 15, 15, 0.6);
+  backdrop-filter: blur(8px);
+}
+nav a {
+  text-decoration: none;
+  color: #4fdfff;
+  font-weight: 600;
+  transition: 0.3s;
+}
+nav a:hover {
+  color: #fff;
+}
+
+/* MAIN CONTAINER */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 140px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+/* TEXT BOX */
+.text-box {
+  flex: 1;
+  min-width: 420px;
+}
+.text-box h1 {
+  font-size: 42px;
+  color: #4fdfff;
+}
+.typing-wrapper {
+  margin-top: 10px;
+  height: 34px;
+  width: 370px;
+  position: relative;
+}
+.text-box h2 {
+  font-size: 26px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  border-right: 2px solid #4fdfff;
+  text-shadow: 0 0 12px #4fdfff;
+  animation: blink 0.8s infinite;
+}
+@keyframes blink {
+  0%,100% { border-color: transparent; }
+  50% { border-color: #4fdfff; }
+}
+.info-text {
+  margin-top: 18px;
+  line-height: 1.7;
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+/* PROFILE */
+.profile-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+.profile-wrapper::before {
+  content: "";
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4fdfff, #0066ff);
+  position: absolute;
+  filter: blur(40px);
+  animation: rotate 12s linear infinite;
+}
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.profile-img {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  object-fit: cover;
+  position: relative;
+  z-index: 2;
+}
+
+/* SOCIALS */
+.socials {
+  margin-top: 25px;
+  display: flex;
+  gap: 22px;
+}
+.socials a {
+  color: #4fdfff;
+  font-size: 26px;
+  transition: 0.3s;
+}
+.socials a:hover {
+  color: #fff;
+  transform: scale(1.2);
+}
+
+/* BUTTON */
+.explore-btn {
+  margin-top: 25px;
+  padding: 12px 28px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #0f0f0f;
+  background: #4fdfff;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.explore-btn:hover {
+  background: #00aaff;
+  color: #fff;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .text-box {
+    min-width: unset;
+  }
+  .typing-wrapper {
+    margin: 10px auto 0;
+  }
+}
+</style>
+</head>
+
+<body>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="Intro.html">About</a>
+  <a href="project.html">Projects</a>
+  <a href="pro.html">Contact</a>
+</nav>
+
+<div class="container">
+  <div class="text-box">
+    <h1>Dr. Mohammad Hussain Mohammadi</h1>
+    <div class="typing-wrapper">
+      <h2 id="dynamicText"></h2>
+    </div>
+    <p class="info-text">
+    Recent medical graduate with strong interest in clinical
+research and global health. Motivated to contribute to
+evidence based medicine and academic research. Skilled
+in data collection, medical writing, and patient care.
+Dedicated to continuous professional development and
+improving English proficiency for international
+collaboration.
+
+    </p>
+    <button class="explore-btn" onclick="window.location.href='gallary.html'">More...</button>
+    <div class="socials">
+      <a href="https://www.instagram.com/mohammadi.limited" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.facebook.com/profile.php?id=100010920750318" target="_blank"><i class="fab fa-facebook"></i></a>
+      <a href="https://www.linkedin.com/in/mohammad-hussain-mohammadi-98858934b" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="https://orcid.org/0009-0004-1168-3051" target="_blank"><i class="fas fa-id-badge"></i></a>
+      <a href="http://www.youtube.com/@mohammadhussainmohammadi2054" target="_blank"><i class="fab fa-youtube"></i></a>
+    </div>
+  </div>
+
+  <div class="profile-wrapper">
+    <img src="./jan.jpg" alt="Profile" class="profile-img">
+  </div>
+</div>
+
+<script>
+window.addEventListener("load", () => {
+  document.body.classList.add("loaded");
+});
+
+const roles = [
+  "Medical Graduate (M.D)",
+  "Researcher",
+  "Content Creator",
+  "Public Speaker",
+  "Medical Writer",
+  "Health Advocate"
+];
+
+const text = document.getElementById("dynamicText");
+let roleIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+
+function typeEffect() {
+  const currentRole = roles[roleIndex];
+
+  if (!isDeleting) {
+    text.textContent = currentRole.substring(0, charIndex + 1);
+    charIndex++;
+    if (charIndex === currentRole.length) {
+      setTimeout(() => isDeleting = true, 1200);
+    }
+  } else {
+    text.textContent = currentRole.substring(0, charIndex - 1);
+    charIndex--;
+    if (charIndex === 0) {
+      isDeleting = false;
+      roleIndex = (roleIndex + 1) % roles.length;
+    }
+  }
+  setTimeout(typeEffect, isDeleting ? 50 : 90);
+}
+
+typeEffect();
+</script>
+</body>
+</html>

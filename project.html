@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamic Portfolio Timeline</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #0f0f0f;
+    color: #fff;
+  }
+
+  h2 {
+    text-align: center;
+    margin: 60px 0 40px 0;
+    color: #4fdfff;
+    font-size: 36px;
+    letter-spacing: 1px;
+  }
+
+  .timeline {
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+    position: relative;
+    padding: 60px 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, #4fdfff, #0066ff);
+    transform: translateX(-50%);
+    border-radius: 2px;
+  }
+
+  .entry {
+    width: 48%;
+    padding: 20px;
+    position: relative;
+    margin-bottom: 60px;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease-out;
+    box-sizing: border-box;
+  }
+
+  .entry.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .entry.left {
+    left: 0;
+    text-align: left;  /* Left content aligned left */
+    padding-right: 60px;
+  }
+
+  .entry.right {
+    left: 52%;
+    text-align: left;
+    padding-left: 60px;
+  }
+
+  .entry .circle {
+    position: absolute;
+    top: 30px;
+    width: 24px;
+    height: 24px;
+    background: #4fdfff;
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(79, 223, 255, 0.6);
+    z-index: 2;
+  }
+
+  .entry.left .circle { left: -12px; } /* left circles on left side */
+  .entry.right .circle { left: -12px; }
+
+  .entry .card {
+    background: #111418;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #004a99;
+    box-shadow: 0 0 20px rgba(0, 153, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .entry .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 35px rgba(0, 153, 255, 0.4);
+  }
+
+  .card h3 {
+    margin: 0;
+    color: #4fdfff;
+    font-size: 20px;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid #4fdfff;
+    opacity: 1;
+  }
+
+  .time {
+    display: block;
+    margin-top: 5px;
+    color: #00aaff;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .card p {
+    margin: 8px 0 0 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #cfeffd;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .entry.visible .card p {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.4s;
+  }
+
+  /* Back button */
+  .back-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 30px;
+    padding: 12px 24px;
+    background: #4fdfff;
+    color: #0f0f0f;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 1000;
+  }
+
+  .back-btn:hover {
+    background: #00aaff;
+    color: #fff;
+  }
+
+  @media (max-width: 900px) {
+    .entry, .entry.left, .entry.right {
+      width: 100%;
+      left: 0 !important;
+      text-align: left !important;
+      padding-left: 50px;
+      padding-right: 20px;
+      margin-bottom: 50px;
+    }
+    .entry .circle { left: 20px !important; }
+  }
+</style>
+</head>
+<body>
+
+<h2>Academic & Professional Timeline</h2>
+
+<div class="timeline">
+
+  <div class="entry left">
+    <div class="circle"></div>
+    <div class="card">
+      <h3 data-text="Doctor of Medicine (M.D)">Doctor of Medicine (M.D)</h3>
+      <span class="time">2019 – 2025 · Al-Beroni University</span>
+      <p>Final-year medical student combining coursework with hospital rotations to gain practical experience in patient care, diagnostics, and clinical decision-making.</p>
+    </div>
+  </div>
+
+  <div class="entry right">
+    <div class="circle"></div>
+    <div class="card">
+      <h3 data-text="Baccalaureate of English Language">Baccalaureate of English Language</h3>
+      <span class="time">2021 – 2023 · Kateb University</span>
+      <p>Focused on English language studies to enhance communication and academic skills.</p>
+    </div>
+  </div>
+
+  <div class="entry left">
+    <div class="circle"></div>
+    <div class="card">
+      <h3 data-text="House Job Officer">House Job Officer</h3>
+      <span class="time">Jan 01 2024 – Jun 30 2025 · Alberoni Teaching Hospital</span>
+      <p>Gained practical experience in hospital rotations, patient care, and clinical practice.</p>
+    </div>
+  </div>
+
+  <div class="entry right">
+    <div class="circle"></div>
+    <div class="card">
+      <h3 data-text="House Job Officer">House Job Officer</h3>
+      <span class="time">Jan 01 – Aug 2023 · Isteqlal National & Specialization Hospital</span>
+      <p>Assisted professionals and observed diverse patient cases, developing practical medical skills.</p>
+    </div>
+  </div>
+
+  <div class="entry left">
+    <div class="circle"></div>
+    <div class="card">
+      <h3 data-text="Medical Doctor & Sonologist">Medical Doctor & Sonologist</h3>
+      <span class="time">Jan 01 – Present · Alemi Hospital</span>
+      <p>Serving as a medical doctor and sonologist, applying clinical knowledge and patient care skills.</p>
+    </div>
+  </div>
+
+  <div class="entry right">
+    <div class="circle"></div>
+    <div class="card">
+      <h3 data-text="Medical Researcher">Medical Researcher</h3>
+      <span class="time">Jan 01 2025 – Present · FMIC</span>
+      <p>Conducting research on mothers and children to contribute to scientific knowledge and publications.</p>
+    </div>
+  </div>
+
+  <div class="entry left">
+    <div class="circle"></div>
+    <div class="card">
+      <h3 data-text="Associate Professor">Associate Professor</h3>
+      <span class="time">Jan 01 2024 – Present · Afghanistan Online Research Complex</span>
+      <p>Teaching and supervising students, sharing knowledge, and contributing to academic development.</p>
+    </div>
+  </div>
+
+  <div class="entry right">
+    <div class="circle"></div>
+    <div class="card">
+      <h3 data-text="Publication">Publication</h3>
+      <span class="time">DOI & Journals 2025 – Present</span>
+      <p><a href="https://doi.org/10.1186/s13256-026-05848-9" target="_blank" style="color:#00aaff;">Journal Article 1</a><br>
+         <a href="https://www.sirjms.com/article/knowledge-attitudes-and-practices-regarding-tobacco-products-among-alberoni-university-students-in-kapisa-afghanistan" target="_blank" style="color:#00aaff;">Journal Article 2</a></p>
+    </div>
+  </div>
+
+  <div class="entry left">
+    <div class="circle"></div>
+    <div class="card">
+      <h3 data-text="Awards & Recognition">Awards & Recognition</h3>
+      <span class="time">2025</span>
+      <p>Best Oral Presenter Certificate at 15th International Annual Scientific Conference at FMIC<br>
+         Collaborator Certificate & Appreciation Letter at 2nd Congress of Afghanistan Surgeon Society</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- Back to Main Page Button -->
+<button class="back-btn" onclick="window.location.href='index.html'">Back to Main Page</button>
+
+<script>
+const entries = document.querySelectorAll('.entry');
+
+function typeText(element, text){
+  element.style.opacity = 1; // show title immediately
+  let i = 0;
+  const interval = setInterval(()=>{
+    element.innerHTML = text.slice(0,i+1);
+    i++;
+    if(i >= text.length) clearInterval(interval);
+  },50);
+}
+
+const observer = new IntersectionObserver((list)=>{
+  list.forEach(entry=>{
+    if(entry.isIntersecting && !entry.target.classList.contains('visible')){
+      entry.target.classList.add('visible');
+      const h3 = entry.target.querySelector('h3');
+      const text = h3.getAttribute('data-text');
+      typeText(h3, text);
+    }
+  });
+},{threshold:0.2});
+
+entries.forEach(entry => observer.observe(entry));
+</script>
+
+</body>
+</html>
